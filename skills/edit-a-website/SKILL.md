@@ -5,8 +5,9 @@ description: Change an existing Mondovo website — text, prices, images, layout
 
 # Edit a website
 
-Find the site with `list_sites` (or use the `site_id` already in the
-conversation). Then pick the lightest tool that does the job:
+Reuse the `site_id` already in the conversation or returned records. Only if it
+is missing, find the site with `list_sites`, using a `query` for its name.
+Then pick the lightest tool that does the job:
 
 | The user wants | Use |
 |---|---|

@@ -11,9 +11,9 @@ account with full version history, so any change can be undone.
 
 - **Mondovo connector** — connects Claude to your Mondovo account at
   `https://app.mondovo.com/api/mcp/claude`. You sign in with your Mondovo account
-  and choose which workspace and permissions to grant.
+  and choose which workspaces (one, or all of yours) and permissions to grant.
 - **Skills** that teach Claude the workflow:
-  - `onboarding` — gets a new user to their first website
+  - `onboarding` — answers explicit getting-started questions without opening a site gallery
   - `build-a-website` — gathers a strong brief, builds three designs, helps you
     choose one and publish it
   - `edit-a-website` — picks the right way to change text, layout, styling or
@@ -42,8 +42,8 @@ Through that connector, Claude sends the details you give it — business
 description, requested changes, uploaded reference images, and publishing
 choices — to your Mondovo account, and reads back your sites, designs, job
 status and, if you use them, your Creative Studio brands, content calendar and
-the contacts and form submissions your site has collected. Access is limited to the workspace and permissions you
-approve at sign-in, and you can disconnect at any time from Mondovo →
+the contacts and form submissions your site has collected. Access is limited to the workspaces and permissions you
+approve at sign-in, and to your own role in each workspace, and you can disconnect at any time from Mondovo →
 Settings → Connected Apps.
 
 Privacy policy: https://mondovo.com/privacy · Terms: https://mondovo.com/terms
@@ -76,7 +76,6 @@ permission disclosures above apply to Gemini; its connector endpoint is the
 Gallery discovery requires a public GitHub repository with the
 `gemini-cli-extension` topic and this manifest at the repository root. Google
 crawls tagged repositories daily and lists extensions that pass validation.
-
 
 ## Kimi
 

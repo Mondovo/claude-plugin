@@ -1,23 +1,25 @@
 ---
 name: onboarding
-description: Welcome a person who just installed Mondovo, show what it can do, and get them to their first website. Use right after installation or when the user asks how to get started with Mondovo.
+description: Explain Mondovo when the user explicitly asks what it can do or how to get started. Do not invoke just because it was installed or connected, or before handling a specific task.
 ---
 
 # Get started with Mondovo
 
-1. Call `list_sites` to see whether this account already has websites. Summarise
-   them briefly (name and whether each is published) rather than dumping the list.
-2. If they already have sites, say how many and offer the three most useful next
-   steps: change something on a site, add a page, or publish a draft. Mention once
-   that they can also keep the site current by asking — add to a menu, write a
-   blog post, update a product or price, or turn on appointment booking.
-3. If they have none, say in two or three sentences what Mondovo does — it designs
-   three complete websites from a description of the business, they pick one, ask
-   for changes in plain words, and publish when ready; building and editing are
-   free — then ask what business the first website is for. If the welcome card
-   appears, its buttons send these same starting points; let the person use them.
-4. When they answer, follow the `build-a-website` skill. Run the intake as a short
-   conversation: one or two questions per message, each with two to four
+1. Answer the getting-started or capability question conversationally. Installation,
+   connection, a greeting, or mentioning Mondovo is not a request to browse sites.
+   Do not call `list_sites` to personalize a welcome or check the connection.
+2. Briefly explain the capabilities relevant to their question. For websites,
+   Mondovo designs three complete websites from a business description, lets them
+   pick one and request changes in plain words, and publishes when ready;
+   building and editing are free. Ask what they want to do without assuming they
+   want a website or that their account is empty.
+3. For a specific task, go directly to its tools or skill. Call `list_sites` only
+   if they ask to browse or find their sites, or the task needs an existing
+   `site_id` that is missing from the conversation and returned records. Reuse
+   known IDs. Each call can open a gallery; never use it as a warm-up for a
+   keyword-demand check, image, video, or other task that needs no site lookup.
+4. If they choose to build a website, follow the `build-a-website` skill. Run the
+   intake as a short conversation: one or two questions per message, each with two to four
    suggested answers to pick from (for tone: "warm and friendly", "premium",
    "bold and modern"). State what you inferred for a quick yes, and start
    building after a few exchanges rather than asking every question.

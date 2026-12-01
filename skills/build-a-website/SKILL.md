@@ -9,9 +9,11 @@ There are two ways to make the design: Mondovo generates three designs from a
 brief, or you design it yourself and Mondovo checks, hosts and publishes it.
 `get_intake_questions` offers the choice.
 
-## 1. Check first
-Call `list_sites` if the user might already have a site for this business, so you
-do not create a duplicate.
+## 1. Resolve an existing site only when needed
+For an explicitly new website, go straight to gathering the brief. Do not list
+sites as an automatic duplicate check. If the user asks to reuse or continue an
+existing site, reuse its known `site_id`; only when it is missing, call
+`list_sites` with a `query` for the named site.
 
 ## 2. Gather the brief
 Call `get_intake_questions`. Pre-fill every answer you can infer from the

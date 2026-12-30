@@ -28,11 +28,13 @@ account with full version history, so any change can be undone.
    - "Show me my Mondovo sites"
    - "Make the hero on my site darker"
 
-You need a Mondovo account. Building and editing websites is free, and your first
-site can go live free on a mondovo.com address. Your own domain comes with Pro:
-$20/month with one live site included (some countries pay a local price, shown in
-Mondovo). Logos and social copy packs use Creative Studio credits, and Claude
-confirms with you before anything that costs credits.
+You need a Mondovo account. Building, editing and sharing previews are free. To
+put a site live, choose Launch, a one-time payment for that site with 500 visitors
+included, or Pro, a subscription with no visitor limit. Both work with your own
+domain, and Mondovo shows the price for your country before you pay. Accounts
+created before 30 December 2026 keep free publishing. Logos and social copy packs
+use Creative Studio credits, and Claude confirms with you before anything that
+costs credits.
 
 ## Data
 

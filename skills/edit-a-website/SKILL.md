@@ -14,10 +14,22 @@ Then pick the lightest tool that does the job:
 | Different words, prices, FAQ answers, links or image addresses | `patch_variation_content` — instant, no redesign |
 | A layout, style or section change ("make the hero darker", "add testimonials") | `refine_site` with the request in plain words |
 | A new page (About, Services, Contact…) | `add_page`, or `add_pages` for several |
+| Translate a site | `add_site_language` after confirming the language and design |
+| Change a page’s search listing or social preview | `update_page_seo` or `manage_page_social_cards` |
 | To go back to how it was | `list_versions`, then `restore_version` |
 
-- `refine_site`, `add_page` and `add_pages` return a `job_id`. Poll `get_job` about
-  every 10 seconds until it finishes, and tell the user when it is done. A finished job can still list items in `failed` — tell the
+- On a design draft, adding pages, a collection or appointments first builds
+  the chosen design into its working site. Pass its `variation_id`; on
+  `choose_design`, show the designs and ask the user which to build from.
+  Relay `build_transition.tell_user` and use its returned working `site_id`
+  for every later call, including publish. Repeated additions reuse that site.
+- If an edit returns `use_build_site`, retry on its `build_site_id`. Read that
+  site's designs when a variation ID is needed rather than assuming that a
+  source-design ID identifies the intended variation there.
+- `refine_site`, generated `add_page` calls and `add_pages` return a `job_id`.
+  An `add_page` call with authored `code` saves immediately without a job.
+  Where available, let progress cards update automatically. Check `get_job` when the result
+  is needed to continue, at most once every 20 seconds. A finished job can still list items in `failed` — tell the
   user about each one.
 - To show a reference image for a change, upload it with `upload_asset` and pass
   the returned address in `image_urls`.
@@ -27,4 +39,4 @@ Then pick the lightest tool that does the job:
   response carries `history_warning`, tell the user the change saved but was not
   recorded before making more edits.
 - Changes are not live until the site is published again. Offer to publish after
-  a round of edits (see the `build-a-website` skill, step 5).
+  a round of edits (see the `build-a-website` skill, step 6).

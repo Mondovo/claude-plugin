@@ -10,8 +10,8 @@ description: Explain Mondovo when the user explicitly asks what it can do or how
    Do not call `list_sites` to personalize a welcome or check the connection.
 2. Briefly explain the capabilities relevant to their question. For websites,
    Mondovo designs three complete websites from a business description, lets them
-   pick one and request changes in plain words, and publishes when ready;
-   building and editing are free. Ask what they want to do without assuming they
+   pick one and request changes in plain words, and lets them preview the draft.
+   Publishing depends on hosting for that site. Ask what they want to do without assuming they
    want a website or that their account is empty.
 3. For a specific task, go directly to its tools or skill. Call `list_sites` only
    if they ask to browse or find their sites, or the task needs an existing
@@ -24,6 +24,8 @@ description: Explain Mondovo when the user explicitly asks what it can do or how
    "bold and modern"). State what you inferred for a quick yes, and start
    building after a few exchanges rather than asking every question.
 
-Keep it short and friendly. Never invent business facts (prices, addresses,
-phone numbers, reviews) — ask, or leave them out. Never mention how
-Mondovo works internally (models, providers, infrastructure).
+Keep it short and friendly. Preserve supplied facts exactly. Never invent a
+business name or contact details. Drafts may use plausible sample proof and
+prices for owner review when none were supplied.
+For real candidates, parties and ballot measures, never invent proof.
+Never mention how Mondovo works internally (models, providers, infrastructure).

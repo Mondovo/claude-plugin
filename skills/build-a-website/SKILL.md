@@ -38,7 +38,8 @@ they prefer.
 as the `files` and `content` shapes in the tool description say. Check it with
 `validate_design` and fix every issue it lists, call `create_site_from_design`,
 then look at it with `capture_design_screenshot` before showing it. Put the
-business's real facts in `content`, never invented ones.
+business’s supplied facts in `content` exactly. Follow the onboarding skill’s
+rules for sample content and missing details.
 
 **Mondovo generates it** (or there was no choice): call `create_site`. It returns a `site_id` and starts building three designs.
 This takes 3 to 15 minutes. Tell the user it is underway and roughly how long
@@ -51,19 +52,44 @@ Call `list_variations` with the `site_id`. Look at each design's thumbnail and d
 sentence so the user can compare them. Let the user choose — never choose for them. If screenshots are
 still rendering, call it again in about a minute.
 
-## 5. Publish
-Only when the user asks. Suggest a subdomain from the business name (lowercase,
-hyphens) and confirm it. Call `publish_site` with the chosen design's
-`variation_id`. Publishing turns that design into its own site and returns a new
-`site_id` — use it from then on. Poll `get_site` on the new id about every 15
-seconds until `published`, then share the live link. Never call `publish_site`
-again to check on a publish that is already running.
+## 5. Build on the chosen design
+Adding pages (`add_page`, `add_pages`), a collection or appointments to a design
+draft first copies the chosen design into its working site. Pass the user's
+chosen `variation_id`. If a call returns `choose_design`, show the designs and
+ask which to use, then retry with that ID.
 
-Never promise that going live is free. If the user asks what it costs, call
-`quote_site_launch`. If the response is `launch_required`, nothing was published
-and the draft is saved: share its `launch_price` and `checkout_url`, mention that
-Pro is the other option, and let the user choose. Publish again once they have
-paid. Do not retry before that or file a support ticket for it.
+Relay `build_transition.tell_user` and use the returned working `site_id` for
+every later tool call, including publication. Another addition to the same
+design reuses its working site. To build a different design as a separate site,
+use the original design site's ID and that other design's `variation_id`.
+
+If an edit returns `use_build_site`, continue on its `build_site_id`. Resolve
+variation IDs on the working site when needed rather than assuming that a
+source-design ID identifies the intended variation there.
+
+## 6. Publish
+Only when the user asks. Confirm the site, design and destination. Explain
+which linked pages will be built before the site goes live. Call `publish_site` with the chosen design's
+`variation_id` when publishing from the design draft. Publishing creates or
+reuses that design's working site and returns its `site_id` — use it from then
+on. If you already received a working site ID, publish that site directly.
+If the status is `building`, follow the returned `job_id` with `get_job`.
+Let any progress card update automatically. Check `get_site` on the returned
+ID before sharing `deployment_url`. Only report success when `published`.
+Report failed or missing pages and any publication hold. Never call
+`publish_site` to check progress.
+
+Never promise free publishing. For costs, check `quote_site_launch` for this
+site. On `launch_required`, explain the returned reason and that the draft
+is saved. Only when `launch_purchase_required` is true, share the returned
+`launch_price`, tax note and `checkout_url` if present, and explain the Pro
+option. Let the owner choose. Do not retry until hosting is ready and the
+owner wants to proceed. Do not file a support ticket for a hosting requirement.
 
 If the response is `contact_info_needs_confirmation`, show the user the contact
 details on the site and ask whether they are right before continuing.
+
+If `chosen_design_lacks_edits` is returned, explain which design holds the
+owner's work and ask how they want to proceed. Do not silently change their
+selection. The response explains the editor path for deliberately publishing
+an untouched alternative.

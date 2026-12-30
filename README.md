@@ -28,13 +28,14 @@ account with full version history, so any change can be undone.
    - "Show me my Mondovo sites"
    - "Make the hero on my site darker"
 
-You need a Mondovo account. Building, editing and sharing previews are free. To
-put a site live, choose Launch, a one-time payment for that site with 500 visitors
-included, or Pro, a subscription with no visitor limit. Both work with your own
-domain, and Mondovo shows the price for your country before you pay. Accounts
-created before 30 December 2026 keep free publishing. Logos and social copy packs
-use Creative Studio credits, and Claude confirms with you before anything that
-costs credits.
+You need a Mondovo account. You can preview a draft before going live.
+Ask Mondovo to check hosting for your site. If hosting is needed, Launch is a
+one-time payment for that site with 500 visitors included. Pro is a subscription
+with no visitor limit. Both support custom domains. Mondovo shows the local price
+before you pay. Some existing accounts retain free publishing rights.
+
+Logos and social copy packs use Creative Studio credits, and Claude
+confirms with you before anything that costs credits.
 
 ## Data
 

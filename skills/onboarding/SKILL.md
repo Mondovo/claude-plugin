@@ -9,8 +9,8 @@ description: Explain Mondovo when the user explicitly asks what it can do or how
    connection, a greeting, or mentioning Mondovo is not a request to browse sites.
    Do not call `list_sites` to personalize a welcome or check the connection.
 2. Briefly explain the capabilities relevant to their question. For websites,
-   Mondovo designs three complete websites from a business description, lets them
-   pick one and request changes in plain words, and lets them preview the draft.
+   offer a complete editable draft or three homepage designs to compare.
+   Owners can preview the site and ask for changes in plain words.
    Publishing depends on hosting for that site. Ask what they want to do without assuming they
    want a website or that their account is empty.
 3. For a specific task, go directly to its tools or skill. Call `list_sites` only

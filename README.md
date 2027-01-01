@@ -2,8 +2,8 @@
 
 Build, edit and publish professional websites without leaving the conversation.
 
-Describe a business and Mondovo designs three complete websites to choose from.
-Compare them, pick one, ask for changes in plain words ("make the hero darker",
+Describe your business to get a complete draft or compare three homepage
+designs first. Preview the website, ask for changes in plain words ("make the hero darker",
 "add a pricing page"), and publish to the web. Everything lands in your Mondovo
 account with full version history, so any change can be undone.
 
@@ -14,8 +14,8 @@ account with full version history, so any change can be undone.
   and choose which workspaces (one, or all of yours) and permissions to grant.
 - **Skills** that teach Claude the workflow:
   - `onboarding` — answers explicit getting-started questions without opening a site gallery
-  - `build-a-website` — gathers a strong brief, builds three designs, helps you
-    choose one and publish it
+  - `build-a-website` — gathers a strong brief, builds an editable draft or
+    compares three homepage designs, and helps you publish
   - `edit-a-website` — picks the right way to change text, layout, styling or
     pages, and undoes changes
 
